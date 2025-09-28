@@ -1,0 +1,269 @@
+import React from "react";
+
+// Eclipse Dataworks - Protótipo Inicial
+// Single-file React component (App) using TailwindCSS classes
+// Usage: integrate into a React project (Create React App / Vite / Next.js)
+
+export default function App() {
+  return (
+    <div className="min-h-screen bg-slate-50 text-slate-900 antialiased">
+      <Header />
+      <main className="max-w-6xl mx-auto px-6 py-12">
+        <Hero />
+        <About />
+        <Services />
+        <Projects />
+        <Team />
+        <Contact />
+      </main>
+      <Footer />
+    </div>
+  );
+}
+
+function Header() {
+  return (
+    <header className="fixed top-0 left-0 right-0 bg-white/80 backdrop-blur z-40 shadow-sm">
+      <div className="max-w-6xl mx-auto px-6 py-3 flex items-center justify-between">
+        <div className="flex items-center gap-3">
+          <div className="w-10 h-10 rounded-full bg-gradient-to-br from-indigo-600 to-cyan-400 flex items-center justify-center text-white font-bold">ED</div>
+          <div>
+            <div className="text-sm font-semibold">Eclipse Dataworks</div>
+            <div className="text-xs text-slate-500">Inovação que transforma processos</div>
+          </div>
+        </div>
+        <nav className="hidden md:flex items-center gap-6 text-sm">
+          <a href="#home" className="hover:text-indigo-600">Home</a>
+          <a href="#about" className="hover:text-indigo-600">Sobre</a>
+          <a href="#projects" className="hover:text-indigo-600">Projetos</a>
+          <a href="#team" className="hover:text-indigo-600">Equipe</a>
+          <a href="#contact" className="hover:text-indigo-600">Contato</a>
+        </nav>
+        <div className="md:hidden">{/* Mobile menu placeholder */}
+          <MobileMenu />
+        </div>
+      </div>
+    </header>
+  );
+}
+
+function MobileMenu() {
+  const [open, setOpen] = React.useState(false);
+  return (
+    <div className="relative">
+      <button onClick={() => setOpen(!open)} className="p-2 rounded-md hover:bg-slate-100">
+        <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+      {open && (
+        <div className="absolute right-0 mt-2 w-48 bg-white rounded-md shadow-lg p-3">
+          <a href="#home" className="block py-2 text-sm">Home</a>
+          <a href="#about" className="block py-2 text-sm">Sobre</a>
+          <a href="#projects" className="block py-2 text-sm">Projetos</a>
+          <a href="#team" className="block py-2 text-sm">Equipe</a>
+          <a href="#contact" className="block py-2 text-sm">Contato</a>
+        </div>
+      )}
+    </div>
+  );
+}
+
+function Hero() {
+  return (
+    <section id="home" className="pt-20">
+      <div className="grid md:grid-cols-2 gap-8 items-center">
+        <div>
+          <h1 className="text-4xl md:text-5xl font-extrabold leading-tight">Eclipse Dataworks — Soluções em tecnologia para transformação de processos</h1>
+          <p className="mt-4 text-lg text-slate-600">Somos uma equipe de alunos da FATEC Campinas que desenvolve sistemas sob medida, com foco em usabilidade, segurança e resultados mensuráveis. Conheça nosso projeto principal: um sistema de acompanhamento psicológico.</p>
+          <div className="mt-6 flex gap-3">
+            <a href="#projects" className="inline-block px-5 py-3 bg-indigo-600 text-white rounded-md shadow hover:bg-indigo-700">Ver Projetos</a>
+            <a href="#contact" className="inline-block px-5 py-3 border border-slate-200 rounded-md hover:bg-slate-100">Entrar em contato</a>
+          </div>
+
+          <div className="mt-8 grid grid-cols-3 gap-3 text-sm text-slate-600">
+            <Stat label="Projetos" value="1+" />
+            <Stat label="Tecnologias" value="Next.js, Node.js" />
+            <Stat label="Local" value="FATEC Campinas" />
+          </div>
+        </div>
+        <div className="flex items-center justify-center">
+          <div className="w-full max-w-md rounded-xl overflow-hidden shadow-lg bg-white p-6">
+            <img src="https://via.placeholder.com/600x360.png?text=Prot%C3%B3tipo+UI" alt="Protótipo" className="w-full h-auto rounded" />
+            <p className="text-xs text-slate-500 mt-3">Protótipo inicial da interface do sistema de acompanhamento psicológico — telas de cadastro e relatório.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Stat({ label, value }) {
+  return (
+    <div className="p-3 bg-white rounded-md shadow-sm">
+      <div className="text-lg font-semibold">{value}</div>
+      <div className="text-xs">{label}</div>
+    </div>
+  );
+}
+
+function About() {
+  return (
+    <section id="about" className="mt-16">
+      <h2 className="text-2xl font-bold">Sobre a Eclipse Dataworks</h2>
+      <div className="mt-4 text-slate-600 space-y-3">
+        <p>A Eclipse Dataworks é uma iniciativa acadêmica formada por alunos do curso de Gestão da Tecnologia da Informação da FATEC Campinas. A empresa atua oferecendo soluções de software voltadas para pequenas organizações e profissionais liberais, com foco em melhoria de processos e usabilidade.</p>
+        <p>Nosso propósito é entregar sistemas que equilibrem segurança, performance e experiência do usuário, permitindo que clientes alcancem resultados práticos com tecnologia acessível.</p>
+      </div>
+      <div className="mt-6 grid md:grid-cols-3 gap-4">
+        <Card title="Missão" text="Desenvolver soluções tecnológicas que transformem processos e potencializem a atuação de micro e pequenos serviços." />
+        <Card title="Visão" text="Ser referência acadêmica em projetos aplicados, gerando entregas que unam teoria e prática." />
+        <Card title="Valores" text="Inovação, Ética, Colaboração e Foco em Resultado." />
+      </div>
+    </section>
+  );
+}
+
+function Card({ title, text }) {
+  return (
+    <div className="bg-white rounded-md p-5 shadow-sm">
+      <h3 className="font-semibold">{title}</h3>
+      <p className="text-slate-600 mt-2 text-sm">{text}</p>
+    </div>
+  );
+}
+
+function Services() {
+  const services = [
+    { title: "Desenvolvimento Web", desc: "Soluções front-end e back-end, APIs e integrações." },
+    { title: "Modelagem de Processos", desc: "Mapeamento e otimização de fluxos de trabalho." },
+    { title: "Banco de Dados", desc: "Modelagem relacional, normalização e scripts SQL." },
+  ];
+  return (
+    <section id="services" className="mt-16">
+      <h2 className="text-2xl font-bold">Serviços</h2>
+      <div className="mt-4 grid md:grid-cols-3 gap-4">
+        {services.map((s) => (
+          <div key={s.title} className="bg-white p-5 rounded-md shadow-sm">
+            <h4 className="font-semibold">{s.title}</h4>
+            <p className="text-slate-600 text-sm mt-2">{s.desc}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function Projects() {
+  return (
+    <section id="projects" className="mt-16">
+      <h2 className="text-2xl font-bold">Projetos</h2>
+      <div className="mt-4 grid md:grid-cols-2 gap-6">
+        <div className="bg-white rounded-md p-5 shadow-sm">
+          <h3 className="font-semibold">Sistema de Acompanhamento Psicológico (PI IV)</h3>
+          <p className="text-slate-600 mt-2">Projeto principal do grupo: sistema web que contempla cadastro de pacientes, registro de sessões, registro de humor com emojis, envio de anexos e geração de relatórios. Aplicação desenvolvida com foco em segurança, LGPD e usabilidade.</p>
+          <ul className="mt-3 text-sm text-slate-600 list-disc list-inside">
+            <li>Stack: Next.js / Nest.js / MySQL / Docker</li>
+            <li>Funcionalidades: cadastro, relatórios, notificações e exportações</li>
+            <li>Documentação: DER, modelos conceitual, lógico e físico</li>
+          </ul>
+        </div>
+        <div className="bg-white rounded-md p-5 shadow-sm">
+          <h3 className="font-semibold">Protótipo de Site Institucional</h3>
+          <p className="text-slate-600 mt-2">Protótipo apresentado para a banca como identidade digital da Eclipse Dataworks: páginas Home, Sobre, Equipe, Projetos e Contato. Design responsivo e pronto para integrar ao repositório no GitHub.</p>
+          <div className="mt-4">
+            <a href="#contact" className="inline-block px-4 py-2 border rounded-md text-sm hover:bg-slate-50">Solicitar repositório</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Team() {
+  const members = [
+    { name: "Airton Donizetti de Oliveira", role: "Modelagem de Processos" },
+    { name: "Giovanni Antonio Longhini", role: "Inovação Tecnológica" },
+    { name: "Hugo Henrique Ferreira Claus", role: "Qualidade" },
+    { name: "Marcelo Couto de Carvalho Leme", role: "Analista de Recursos Humanos" },
+    { name: "Rafael Melvis Borghi", role: "Estagiário em Desenvolvimento" },
+  ];
+
+  return (
+    <section id="team" className="mt-16">
+      <h2 className="text-2xl font-bold">Equipe</h2>
+      <div className="mt-4 grid sm:grid-cols-2 md:grid-cols-3 gap-6">
+        {members.map((m) => (
+          <div key={m.name} className="bg-white rounded-md p-5 shadow-sm flex flex-col items-center text-center">
+            <div className="w-24 h-24 rounded-full bg-indigo-100 flex items-center justify-center text-indigo-700 font-semibold">{initials(m.name)}</div>
+            <h4 className="mt-3 font-semibold">{m.name}</h4>
+            <p className="text-sm text-slate-600 mt-1">{m.role}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function initials(name) {
+  return name
+    .split(" ")
+    .map((n) => n[0])
+    .slice(0, 2)
+    .join("")
+    .toUpperCase();
+}
+
+function Contact() {
+  const [form, setForm] = React.useState({ name: "", email: "", message: "" });
+  function handleChange(e) {
+    setForm({ ...form, [e.target.name]: e.target.value });
+  }
+  function handleSubmit(e) {
+    e.preventDefault();
+    // Placeholder: integrar com backend ou serviço de e-mail
+    alert("Mensagem enviada (protótipo).\n\n" + JSON.stringify(form, null, 2));
+    setForm({ name: "", email: "", message: "" });
+  }
+
+  return (
+    <section id="contact" className="mt-16">
+      <h2 className="text-2xl font-bold">Contato</h2>
+      <div className="mt-4 grid md:grid-cols-2 gap-6">
+        <div className="bg-white rounded-md p-6 shadow-sm">
+          <h3 className="font-semibold">Fale com a Eclipse Dataworks</h3>
+          <p className="text-slate-600 text-sm mt-2">Preencha o formulário e apresentaremos uma proposta conceitual baseada nas necessidades do cliente.</p>
+          <div className="mt-4 space-y-3 text-sm">
+            <div><strong>Email:</strong> contato@eclipsedataworks.local</div>
+            <div><strong>Local:</strong> FATEC Campinas</div>
+          </div>
+        </div>
+        <form onSubmit={handleSubmit} className="bg-white rounded-md p-6 shadow-sm">
+          <label className="block text-sm">Nome</label>
+          <input name="name" value={form.name} onChange={handleChange} className="w-full mt-1 p-2 border rounded" required />
+          <label className="block text-sm mt-3">Email</label>
+          <input name="email" type="email" value={form.email} onChange={handleChange} className="w-full mt-1 p-2 border rounded" required />
+          <label className="block text-sm mt-3">Mensagem</label>
+          <textarea name="message" value={form.message} onChange={handleChange} className="w-full mt-1 p-2 border rounded h-28" required />
+          <div className="mt-4 flex justify-end">
+            <button type="submit" className="px-4 py-2 bg-indigo-600 text-white rounded-md">Enviar mensagem</button>
+          </div>
+        </form>
+      </div>
+    </section>
+  );
+}
+
+function Footer() {
+  return (
+    <footer className="mt-16 bg-white border-t py-8">
+      <div className="max-w-6xl mx-auto px-6 text-sm text-slate-600 flex flex-col md:flex-row items-center justify-between gap-4">
+        <div>© {new Date().getFullYear()} Eclipse Dataworks — FATEC Campinas</div>
+        <div className="flex items-center gap-4">
+          <a href="#" className="hover:text-indigo-600">Política de Privacidade</a>
+          <a href="#" className="hover:text-indigo-600">Termos</a>
+        </div>
+      </div>
+    </footer>
+  );
+}
